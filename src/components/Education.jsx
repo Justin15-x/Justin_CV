@@ -21,7 +21,6 @@ function Education() {
   return (
     <section id="educacion" className="mb-16">
       <div className="flex items-center gap-4 mb-10 fade-in-up" style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(20px)' }}>
-        <span className="text-xs font-mono text-[var(--color-accent)] uppercase tracking-widest">04.</span>
         <span className="h-px w-24 bg-gradient-to-r from-[var(--color-accent)] to-transparent" />
       </div>
 

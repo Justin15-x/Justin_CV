@@ -23,7 +23,7 @@ function Projects() {
       id: 'dental-pro',
       titulo: 'DENTAL PRO',
       descripcion: 'Sistema Full-Stack de gestión para clínicas dentales. Incluye manejo de expedientes de pacientes, programación de citas, autenticación mediante JWT.',
-      tech: ['React', 'Node.js', 'Express', 'PostgreSQL', 'JWT', 'Tailwind'],
+      tech: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Tailwind'],
       tipo: 'FULL-STACK',
       color: 'var(--color-accent)',
     },
@@ -31,7 +31,7 @@ function Projects() {
       id: 'el-naufrago',
       titulo: 'EL NÁUFRAGO',
       descripcion: 'Aplicación web en tiempo real con módulos de gestión de base de datos independientes para flujos de meseros, cocina y barra.',
-      tech: ['React', 'Socket.io', 'Node.js', 'MongoDB', 'TypeScript'],
+      tech: ['React', 'Node.js', 'PostgreSQL', 'TypeScript'],
       tipo: 'REAL-TIME',
       color: 'var(--color-secondary)',
     },
@@ -39,7 +39,7 @@ function Projects() {
       id: 'adoratrices',
       titulo: 'ADORATRICES VET RECORDS HUB',
       descripcion: 'Sistema de gestión de inventario e historial clínico veterinario implementando el patrón de diseño Repository.',
-      tech: ['Java', 'Spring Boot', 'MySQL', 'Repository Pattern', 'Docker'],
+      tech: ['Java', 'Spring Boot', 'MySQL'],
       tipo: 'ENTERPRISE',
       color: 'var(--color-accent)',
     },
@@ -48,7 +48,6 @@ function Projects() {
   return (
     <section id="proyectos" className="mb-16">
       <div className="flex items-center gap-4 mb-10 fade-in-up" style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(20px)' }}>
-        <span className="text-xs font-mono text-[var(--color-accent)] uppercase tracking-widest">03.</span>
         <span className="h-px w-24 bg-gradient-to-r from-[var(--color-accent)] to-transparent" />
       </div>
 
@@ -101,14 +100,14 @@ function Projects() {
                 </div>
               </div>
 
-              {/* Decorative code snippet preview */}
+              {/* Decorative code snippet preview 
               <div className="hidden lg:block w-48 h-48 flex-shrink-0 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] p-4 font-mono text-xs leading-relaxed overflow-hidden opacity-0 group-hover:opacity-100 transition-all duration-500" style={{ borderColor: `color-mix(in srgb, ${proyecto.color} 50%, transparent)` }}>
                 <div className="text-[var(--color-fg-muted)] mb-2">{`// ${proyecto.titulo.toLowerCase().replace(/\s+/g, '-')}.js`}</div>
                 <div className="text-[var(--color-accent)]">{`export default function ${proyecto.titulo.replace(/\s+/g, '')}()`}</div>
                 <div className="text-[var(--color-fg-muted)]">{`{`}</div>
                 <div className="ml-4 text-[var(--color-secondary)]">{`return <App />;`}</div>
                 <div className="text-[var(--color-fg-muted)]">{`}`}</div>
-              </div>
+              </div>*/}
             </div>
 
             {/* Corner brackets */}

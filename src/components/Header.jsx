@@ -22,7 +22,6 @@ function Header() {
 
         <div className="relative max-w-4xl mx-auto">
           <div className="flex items-center gap-4 mb-6 fade-in-up">
-            <span className="text-xs font-mono text-[var(--color-accent)] uppercase tracking-widest">01.</span>
             <span className="h-px w-24 bg-gradient-to-r from-[var(--color-accent)] to-transparent" />
           </div>
 
