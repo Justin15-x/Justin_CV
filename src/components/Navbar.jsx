@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from 'react';
 
 const SECCIONES = [
-  { id: 'inicio', label: 'Inicio' },
-  { id: 'tecnologias', label: 'Tecnologías' },
-  { id: 'proyectos', label: 'Proyectos' },
-  { id: 'educacion', label: 'Educación' },
-  { id: 'ubicacion', label: 'Ubicación' },
+  { id: 'inicio', label: 'INICIO' },
+  { id: 'tecnologias', label: 'TECNOLOGÍAS' },
+  { id: 'proyectos', label: 'PROYECTOS' },
+  { id: 'educacion', label: 'EDUCACIÓN' },
+  { id: 'ubicacion', label: 'UBICACIÓN' },
 ];
 
 const PERFIL = {
   iniciales: 'JC',
-  nombre: 'Curriculum Web',
+  nombre: 'CURRICULUM WEB',
   github: 'https://github.com/tu-usuario',
   linkedin: 'https://www.linkedin.com/in/justin-camarillo-0709b1363',
   correo: 'justincamarillo93@gmail.com',
@@ -81,16 +81,12 @@ function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  const enlaceBase =
-    'relative h-full px-4 flex items-center gap-2 text-sm font-medium transition-colors ' +
-    'focus:outline-none focus-visible:bg-cyan-800';
-
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-cyan-950 text-white shadow-lg">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-bg)]/95 backdrop-blur-md border-b border-[var(--color-border)]">
         {/* Barra de progreso de scroll */}
         <div
-          className="absolute bottom-0 left-0 h-0.5 bg-blue-300 transition-[width] duration-100"
+          className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-secondary)] transition-[width] duration-100"
           style={{ width: `${progreso}%` }}
           aria-hidden="true"
         />
@@ -99,22 +95,20 @@ function Navbar() {
           {/* LOGO + estado */}
           <button
             onClick={() => irA('inicio')}
-            className="flex items-center gap-3 mr-6 lg:mr-10 focus:outline-none
-                       focus-visible:ring-2 focus-visible:ring-cyan-300 rounded-lg"
+            className="flex items-center gap-3 mr-6 lg:mr-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-lg"
             aria-label="Ir al inicio"
           >
             <div
-              className="w-10 h-10 rounded-full bg-cyan-600 flex items-center
-                         justify-center font-bold text-lg"
+              className="w-10 h-10 rounded-full bg-gradient-to-br from-[var(--color-accent)] to-[var(--color-secondary)] flex items-center justify-center font-bold text-lg text-[var(--color-bg)] font-mono"
             >
               {PERFIL.iniciales}
             </div>
 
             <div className="text-left leading-tight">
-              <span className="block font-semibold tracking-wide">{PERFIL.nombre}</span>
-              <span className="hidden sm:flex items-center gap-1.5 text-xs text-cyan-300">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                Disponible para trabajar
+              <span className="block font-semibold tracking-wider text-[var(--color-fg)]">{PERFIL.nombre}</span>
+              <span className="hidden sm:flex items-center gap-1.5 text-xs text-[var(--color-accent)] font-mono">
+                <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] animate-pulse" />
+                DISPONIBLE
               </span>
             </div>
           </button>
@@ -132,16 +126,16 @@ function Navbar() {
                       irA(id);
                     }}
                     aria-current={esActiva ? 'true' : undefined}
-                    className={`${enlaceBase} ${
+                    className={`relative h-full px-4 flex items-center gap-2 text-sm font-medium uppercase tracking-wider transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-lg ${
                       esActiva
-                        ? 'text-white bg-cyan-900'
-                        : 'text-cyan-200 hover:bg-cyan-900 hover:text-white'
+                        ? 'text-[var(--color-accent)] bg-[var(--color-bg-elevated)]'
+                        : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-bg-elevated)]'
                     }`}
                   >
                     {label}
                     {/* Indicador de sección activa */}
                     {esActiva && (
-                      <span className="absolute left-3 right-3 bottom-0 h-0.5 rounded-full bg-blue-300" />
+                      <span className="absolute left-3 right-3 bottom-0 h-[2px] bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-secondary)] rounded-full" />
                     )}
                   </a>
                 </li>
@@ -151,38 +145,21 @@ function Navbar() {
 
           {/* ACCIONES (derecha) */}
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
-            {/* <a
-              href={PERFIL.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="hidden sm:flex w-10 h-10 rounded-full items-center justify-center
-                         text-cyan-200 hover:bg-cyan-800 hover:text-white transition-colors
-                         focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
-            >
-              <IconoGitHub />
-            </a>  */}
-
             <a
               href={PERFIL.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="hidden sm:flex w-10 h-10 rounded-full items-center justify-center
-                         text-white hover:bg-cyan-800 hover:text-white transition-colors
-                         focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+              className="hidden sm:flex w-10 h-10 rounded-full items-center justify-center text-[var(--color-fg-muted)] hover:bg-[var(--color-bg-elevated)] hover:text-[var(--color-accent)] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
             >
               <IconoLinkedIn />
             </a>
 
             <a
               href={PERFIL.correo}
-              className="hidden sm:inline-flex ml-2 px-4 py-2 rounded-full bg-white
-                         hover:bg-black text-cyan-950 text-sm font-semibold
-                         transition-colors focus:outline-none
-                         focus-visible:ring-2 focus-visible:ring-white"
+              className="hidden sm:inline-flex ml-2 px-4 py-2 rounded-full bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-secondary)] hover:from-[var(--color-accent-dim)] hover:to-[var(--color-secondary-dim)] text-[var(--color-bg)] text-sm font-semibold uppercase tracking-wider transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)]"
             >
-              Contáctame
+              CONTACTAR
             </a>
 
             {/* Botón hamburguesa (móvil) */}
@@ -190,9 +167,7 @@ function Navbar() {
               onClick={() => setMenuAbierto((v) => !v)}
               aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
               aria-expanded={menuAbierto}
-              className="md:hidden w-10 h-10 rounded-full flex items-center justify-center
-                         hover:bg-cyan-800 transition-colors focus:outline-none
-                         focus-visible:ring-2 focus-visible:ring-cyan-300"
+              className="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-[var(--color-fg)] hover:bg-[var(--color-bg-elevated)] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -215,7 +190,7 @@ function Navbar() {
 
         {/* MENÚ MÓVIL */}
         {menuAbierto && (
-          <div className="md:hidden bg-cyan-900 border-t border-cyan-800">
+          <div className="md:hidden bg-[var(--color-bg-elevated)] border-t border-[var(--color-border)] animate-fadeInUp">
             <ul className="max-w-7xl mx-auto px-4 py-2">
               {SECCIONES.map(({ id, label }) => (
                 <li key={id}>
@@ -225,10 +200,10 @@ function Navbar() {
                       e.preventDefault();
                       irA(id);
                     }}
-                    className={`block px-3 py-3 rounded-lg text-sm font-medium ${
+                    className={`block px-3 py-3 rounded-lg text-sm font-medium uppercase tracking-wider ${
                       activa === id
-                        ? 'bg-cyan-800- text-white'
-                        : 'text-white hover:bg-cyan-800 hover:text-white'
+                        ? 'bg-[var(--color-bg)] text-[var(--color-accent)] border border-[var(--color-accent)]/30'
+                        : 'text-[var(--color-fg-muted)] hover:bg-[var(--color-bg)] hover:text-[var(--color-fg)] hover:border-[var(--color-border)] border border-transparent'
                     }`}
                   >
                     {label}
@@ -240,17 +215,16 @@ function Navbar() {
             <div className="max-w-7xl mx-auto px-4 pb-4 flex items-center gap-2">
               <a
                 href={PERFIL.correo}
-                className="flex-1 text-center px-4 py-2.5 rounded-full bg-blue-500
-                           text-cyan-800 text-sm font-semibold"
+                className="flex-1 text-center px-4 py-2.5 rounded-full bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-secondary)] text-[var(--color-bg)] text-sm font-semibold uppercase tracking-wider"
               >
-                Contáctame
+                CONTACTAR
               </a>
               <a
                 href={`mailto:${PERFIL.correo}?subject=Oportunidad%20Laboral%20-%20CV&body=Hola%20Justin,%20me%20gustó%20tu%20perfil%20y%20me%20gustaría...`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="w-10 h-10 rounded-full bg-cyan-800 flex items-center justify-center"
+                className="w-10 h-10 rounded-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] flex items-center justify-center hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all duration-200"
               >
                 <IconoGitHub />
               </a>
@@ -259,7 +233,7 @@ function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="w-10 h-10 rounded-full bg-cyan-800 flex items-center justify-center"
+                className="w-10 h-10 rounded-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] flex items-center justify-center hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all duration-200"
               >
                 <IconoLinkedIn />
               </a>

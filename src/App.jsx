@@ -10,7 +10,7 @@ import Map from './components/Map';
 
 function App() {
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-800 font-sans">
+    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)] font-sans">
       {/* 1. Navbar pegajoso en la parte superior */}
       <Navbar />
 
